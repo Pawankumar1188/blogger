@@ -1,46 +1,203 @@
 # Bloger
 
-A modern, full-stack, premium SaaS-style blogging application built with Next.js (App Router), MongoDB Atlas, and styled with Tailwind CSS v4 and Framer Motion. 
+A modern, full-stack, premium SaaS-style blogging application built with Next.js (App Router), MongoDB Atlas, NextAuth, Tailwind CSS v4, and Framer Motion.
 
-## Features
+## 🚀 Features
 
-- **Full Stack Next.js:** Utilizes native App Router, Server Components, and Server Actions.
-- **Dynamic Modern UI:** Glassmorphism, Framer Motion animations, and custom Tailwind styling.
-- **Secure Authentication:** `next-auth` deployed via Credentials Provider with `bcryptjs` password hashing.
-- **Robust Database Engine:** Document relationships mapping Users to their authorial Posts natively via `mongoose`.
-- **Markdown Processing:** Out-of-the-box support for comprehensive GitHub-flavored Markdown text composition via `react-markdown`.
+* Full Stack Next.js App Router Architecture
+* Secure Authentication with NextAuth
+* Password Hashing using bcryptjs
+* MongoDB Atlas Database Integration
+* Create, Read, Update, Delete (CRUD) Blog Posts
+* User-specific Dashboard
+* Markdown Support using react-markdown
+* Responsive Design
+* Modern Glassmorphism UI
+* Framer Motion Animations
+* Protected Routes & Authorization
+* Server-Side Rendering (SSR)
 
 ---
 
-## Local Development Setup
+## 🛠 Tech Stack
 
-To run this application on your local machine, follow these instructions:
+### Frontend
 
-### 1. Install Dependencies
-Make sure you have Node installed. Clone the repository, navigate into the project directory, and install its dependencies via `npm`.
+* Next.js
+* React.js
+* Tailwind CSS v4
+* Framer Motion
+
+### Backend
+
+* Next.js API Routes
+* NextAuth
+* MongoDB Atlas
+* Mongoose
+
+### Deployment
+
+* Vercel
+
+---
+
+## 📸 Project Screenshots
+
+### Home Page
+
+![Home Page](./Screenshot%202026-06-20%20012615.png)
+
+### Login Page
+
+![Login Page](./Screenshot%202026-06-20%20012638.png)
+
+### Dashboard
+
+![Dashboard](./Screenshot%202026-06-20%20012711.png)
+
+### Create New Post
+
+![Create New Post](./Screenshot%202026-06-20%20012742.png)
+
+### Blog Post View
+
+![Blog Post View](./Screenshot%202026-06-20%20012604.png)
+
+---
+
+## ⚙️ Local Development Setup
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/Pawankumar1188/blogger.git
+cd blogger
+```
+
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 2. Configure Environment Variables
-In the root directory of the project, create a `.env.local` file. 
-You will need to provide it with your MongoDB connection string and a secret key for NextAuth sessions:
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root:
 
 ```env
-# Your MongoDB Atlas Connection String
 MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/bloger
 
-# A randomly generated long string used to encrypt JWT keys
 NEXTAUTH_SECRET=my_super_secure_randomly_generated_string_123
+
+NEXTAUTH_URL=http://localhost:3000
 ```
 
-### 3. Start the Development Server
-Once the packages are installed and the environment configuration is connected, start the application.
+### 4. Start Development Server
 
 ```bash
 npm run dev
 ```
 
-The application will spin up at [http://localhost:3000](http://localhost:3000). 
-Enjoy seamlessly writing, editing, and publishing your articles!
+The application will run at:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## 🔐 Authentication
+
+The application uses NextAuth Credentials Provider with secure password hashing using bcryptjs.
+
+Features:
+
+* User Registration
+* Login
+* Logout
+* Protected Dashboard
+* Session Management
+* Password Encryption
+
+---
+
+## 🗄 Database Schema
+
+### User
+
+```javascript
+{
+  name,
+  email,
+  password,
+  createdAt
+}
+```
+
+### Post
+
+```javascript
+{
+  title,
+  slug,
+  body,
+  author,
+  createdAt,
+  updatedAt
+}
+```
+
+---
+
+## ✨ Key Functionalities
+
+### Public Users
+
+* View all blog posts
+* Read individual blog articles
+* Browse the homepage
+
+### Authenticated Users
+
+* Create Posts
+* Edit Own Posts
+* Delete Own Posts
+* Manage Posts from Dashboard
+
+---
+
+## 🚀 Deployment
+
+The project is deployed on Vercel and connected to MongoDB Atlas.
+
+### Production Environment Variables
+
+```env
+MONGODB_URI=<mongodb_atlas_connection_string>
+
+NEXTAUTH_SECRET=<nextauth_secret>
+
+NEXTAUTH_URL=<vercel_deployment_url>
+```
+
+### Build Command
+
+```bash
+npm run build
+```
+
+---
+
+## 👨‍💻 Author
+
+**Pawan Kumar**
+B.Tech CSE Final Year, NSUT 
+Full Stack Developer | DSA Enthusiast | ML | AI
+
+---
+
+## 📄 License
+
+This project was developed for educational and portfolio purposes.
+
+
